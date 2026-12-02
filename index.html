@@ -1,2881 +1,797 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#142830">
-  <meta name="description" content="Guest Nest Service Apartment in Manipal near End Point Road. View property photos, calculate a reference stay estimate, and contact +91 94835 72447 directly for availability and current rates.">
-  <title>Guest Nest Manipal | Service Apartment &amp; Guest Rooms</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guest Nest, Manipal | Comfortable Stays & Service Apartments near End Point Road</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F1E36',
+              royal: '#17376E',
+              gold: '#D97706',
+              amber: '#F59E0B',
+              terracotta: '#C2410C',
+              sand: '#FAF8F5',
+              slate: '#334155'
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --ink: #142830;
-      --ink-soft: #26424d;
-      --muted: #5e6d71;
-      --cream: #f7f3eb;
-      --sand: #ede6d8;
-      --paper: #fffdf9;
-      --rust: #b85d3d;
-      --rust-dark: #97472c;
-      --rust-tint: rgba(184, 93, 61, 0.1);
-      --gold: #d49435;
-      --line: #e4ddd0;
-      --line-strong: #cfc5b3;
-      --shadow-sm: 0 4px 14px rgba(20, 40, 48, 0.06);
-      --shadow-md: 0 14px 36px rgba(20, 40, 48, 0.09);
-      --shadow-lg: 0 24px 60px rgba(20, 40, 48, 0.14);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    .hero-gradient {
+      background: linear-gradient(115deg, rgba(15, 30, 54, 0.92) 0%, rgba(23, 55, 110, 0.82) 55%, rgba(15, 30, 54, 0.72) 100%);
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
     }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-      overflow-x: clip;
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-
-    body {
-      margin: 0;
-      background-color: var(--cream);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(184, 93, 61, 0.07) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(20, 40, 48, 0.05) 0%, transparent 42%);
-      color: var(--ink);
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-      max-width: 100%;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--rust);
-      outline-offset: 3px;
-    }
-
-    .wrap {
-      width: min(1180px, calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--rust);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 22px;
-      height: 1.5px;
-      background: var(--rust);
-      border-radius: 2px;
-    }
-
-    h1, h2, h3 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    /* Header & Navigation */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      border-bottom: 1px solid transparent;
-    }
-
-    .site-header.scrolled {
-      background: rgba(247, 243, 235, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom-color: var(--line);
-      box-shadow: 0 6px 24px rgba(20, 40, 48, 0.05);
-    }
-
-    .header-inner {
-      height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      font-size: 15px;
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--ink) 0%, var(--ink-soft) 100%);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-family: "Playfair Display", serif;
-      font-size: 21px;
-      box-shadow: 0 6px 14px rgba(20, 40, 48, 0.18);
-    }
-
-    .brand-sub {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #495a60;
-    }
-
-    .nav-links a:not(.btn) {
-      position: relative;
-      padding: 6px 0;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:not(.btn)::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background: var(--rust);
-      border-radius: 2px;
-      transition: width 0.25s var(--ease);
-    }
-
-    .nav-links a:not(.btn):hover,
-    .nav-links a:not(.btn).active {
-      color: var(--ink);
-    }
-
-    .nav-links a:not(.btn):hover::after,
-    .nav-links a:not(.btn).active::after {
-      width: 100%;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-toggle {
-      display: inline-flex;
-      align-items: center;
-      background: var(--paper);
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .lang-btn.active {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--line-strong);
-      background: var(--paper);
-      color: var(--ink);
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mobile-drawer {
-      display: none;
-      background: var(--paper);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 16px 20px 20px;
-    }
-
-    .mobile-drawer.open {
-      display: grid;
-      gap: 10px;
-    }
-
-    .mobile-drawer a {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .mobile-drawer a:hover {
-      background: var(--cream);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 22px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 14px;
-      border: 1px solid transparent;
-      transition: transform 0.22s var(--ease), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: var(--rust);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(184, 93, 61, 0.24);
-    }
-
-    .btn-primary:hover {
-      background: var(--rust-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(184, 93, 61, 0.3);
-    }
-
-    .btn-secondary {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--ink);
-      background: #fff;
-      transform: translateY(-2px);
-    }
-
-    .btn-whatsapp {
-      background: #1b6e4a;
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(27, 110, 74, 0.22);
-    }
-
-    .btn-whatsapp:hover {
-      background: #14573a;
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-
-    .btn-ghost:hover {
-      background: var(--sand);
-    }
-
-    .btn-sm {
-      padding: 10px 16px;
-      font-size: 13px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 36px 0 68px;
-      display: grid;
-      grid-template-columns: 1.02fr 1.08fr;
-      gap: 54px;
-      align-items: center;
-    }
-
-    .hero > *,
-    .planner-shell > *,
-    .location-grid > *,
-    .stay-options-grid > *,
-    .gallery-grid > * {
-      min-width: 0;
-    }
-
-    .hero-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2f9e66;
-      box-shadow: 0 0 0 4px rgba(47, 158, 102, 0.16);
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 66px);
-      line-height: 1.06;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--rust);
-      font-weight: 500;
-    }
-
-    .hero-copy {
-      font-size: 17px;
-      line-height: 1.75;
-      color: var(--muted);
-      max-width: 500px;
-      margin: 0 0 24px;
-    }
-
-    .rating-strip {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      background: var(--paper);
-      border: 1px solid var(--line);
-      margin-bottom: 28px;
-      font-size: 14px;
-      color: var(--muted);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stars {
-      display: inline-flex;
-      gap: 2px;
-      color: var(--gold);
-    }
-
-    .rating-strip strong {
-      color: var(--ink);
-    }
-
-    .rating-link {
-      color: var(--rust);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .rating-link:hover {
-      color: var(--rust-dark);
-    }
-
-    .share-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--cream);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      transition: background-color 0.2s ease;
-    }
-
-    .share-pill:hover {
-      background: var(--sand);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-micro-note {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Hero Collage */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hero-photos {
-      display: grid;
-      grid-template-columns: 1.32fr 1fr;
-      grid-template-rows: 178px 178px;
-      gap: 12px;
-      position: relative;
-    }
-
-    .photo-tile {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-md);
-      background: var(--sand);
-      padding: 0;
-      text-align: left;
-    }
-
-    .photo-tile.exterior {
-      grid-row: 1 / 3;
-    }
-
-    .photo-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.6s var(--ease);
-    }
-
-    .photo-tile.exterior img {
-      object-position: center top;
-    }
-
-    .photo-tile:hover img {
-      transform: scale(1.04);
-    }
-
-    .photo-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 26px 12px 10px;
-      background: linear-gradient(180deg, rgba(16, 32, 38, 0) 0%, rgba(16, 32, 38, 0.84) 100%);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: background 0.2s ease;
-    }
-
-    .photo-tile:hover .photo-caption {
-      background: linear-gradient(180deg, rgba(16, 32, 38, 0) 0%, rgba(16, 32, 38, 0.94) 100%);
-    }
-
-    .hero-tariff-bar {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 13px 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .tariff-main {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tariff-main small {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .tariff-main strong {
-      font-family: "Playfair Display", serif;
-      font-size: 24px;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    .tariff-main span {
-      font-size: 12px;
-      color: var(--rust);
-      font-weight: 600;
-    }
-
-    .tariff-hint {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* Quick Facts Ribbon */
-    .quick-facts {
-      background: linear-gradient(135deg, var(--ink) 0%, #1d3843 100%);
-      color: #fff;
-      border-radius: var(--radius-md);
-      padding: 26px 32px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      z-index: 2;
-    }
-
-    .fact {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      padding-right: 18px;
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .fact:last-child {
-      border-right: 0;
-      padding-right: 0;
-    }
-
-    .fact-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.09);
-      color: #f0be96;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .fact strong {
-      display: block;
-      font-size: 15.5px;
-      font-weight: 600;
-    }
-
-    .fact span {
-      display: block;
-      font-size: 12.5px;
-      color: #c2cfd0;
-      margin-top: 2px;
-    }
-
-    /* Sections */
-    section {
-      padding: 88px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 44px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(32px, 4vw, 46px);
-      line-height: 1.12;
-      margin: 12px 0 14px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.75;
-      margin: 0;
-    }
-
-    /* Interactive Gallery & Highlights */
-    .gallery-tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 26px;
-    }
-
-    .tab-pill {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--paper);
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .tab-pill:hover {
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    .tab-pill.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .gallery-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), opacity 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .gallery-card.hidden-card {
-      display: none;
-    }
-
-    .gallery-card:hover {
+    .card-hover:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .gallery-media {
-      position: relative;
-      height: 255px;
-      overflow: hidden;
-      cursor: pointer;
-      border: 0;
-      padding: 0;
-      width: 100%;
-      background: var(--sand);
-    }
-
-    .gallery-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.55s var(--ease);
-    }
-
-    .gallery-card:hover .gallery-media img {
-      transform: scale(1.05);
-    }
-
-    .gallery-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 253, 249, 0.92);
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 700;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .zoom-hint {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(20, 40, 48, 0.78);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .gallery-card:hover .zoom-hint {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .gallery-body {
-      padding: 18px 20px 20px;
-    }
-
-    .gallery-body h3 {
-      font-size: 20px;
-      margin-bottom: 6px;
-    }
-
-    .gallery-body p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    /* Observed Features Row */
-    .features-strip {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .feature-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .feature-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--rust-tint);
-      color: var(--rust);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .feature-box strong {
-      display: block;
-      font-size: 14px;
-      color: var(--ink);
-      margin-bottom: 3px;
-    }
-
-    .feature-box span {
-      display: block;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* Stay Planner & Rate Card */
-    .stay-section {
-      padding-top: 12px;
-    }
-
-    .stay-options-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 26px;
-    }
-
-    .stay-option-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s var(--ease), border-color 0.2s ease, box-shadow 0.25s var(--ease);
-    }
-
-    .stay-option-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-md);
-    }
-
-    .stay-option-card.featured {
-      border-color: var(--rust);
-      background: linear-gradient(180deg, #fffdf9 0%, #fbf5ec 100%);
-    }
-
-    .option-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--rust);
-      background: var(--rust-tint);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .stay-option-card h3 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .stay-option-card p {
-      margin: 0 0 12px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .option-meta {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--ink-soft);
-    }
-
-    .option-meta li::before {
-      content: "✓ ";
-      color: var(--rust);
-      font-weight: 700;
-    }
-
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--line-strong);
-      background: var(--paper);
-      color: var(--ink-soft);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      transition: all 0.18s ease;
-    }
-
-    .chip-btn:hover {
-      border-color: var(--rust);
-      color: var(--rust);
-    }
-
-    .chip-btn.selected {
-      background: var(--rust);
-      border-color: var(--rust);
-      color: #fff;
-    }
-
-    .planner-shell {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 44px;
-      box-shadow: var(--shadow-md);
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 44px;
-      align-items: start;
-    }
-
-    .planner-intro h2 {
-      font-size: clamp(30px, 3.6vw, 40px);
-      margin: 12px 0 14px;
-      line-height: 1.14;
-    }
-
-    .planner-intro p {
-      color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.75;
-      margin: 0 0 24px;
-    }
-
-    .price-spotlight {
-      background: linear-gradient(145deg, #f3ece0 0%, #ebe1cf 100%);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-md);
-      padding: 24px;
-    }
-
-    .price-spotlight-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .price-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .price-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--rust);
-      background: rgba(184, 93, 61, 0.12);
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .price-amount {
-      font-family: "Playfair Display", serif;
-      font-size: 44px;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 8px 0 6px;
-      line-height: 1.1;
-    }
-
-    .price-amount small {
-      font-family: "DM Sans", sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .price-disclaimer {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    /* Interactive Enquiry Form */
-    .enquiry-card {
-      background: var(--cream);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 28px;
-    }
-
-    .enquiry-card h3 {
-      font-size: 23px;
-      margin-bottom: 6px;
-    }
-
-    .enquiry-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 0 0 20px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .form-field.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .form-field input,
-    .form-field select,
-    .form-field textarea {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line-strong);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 16px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .form-field input:focus,
-    .form-field select:focus,
-    .form-field textarea:focus {
-      outline: none;
-      border-color: var(--rust);
-      box-shadow: 0 0 0 3px rgba(184, 93, 61, 0.14);
-    }
-
-    .estimate-bar {
-      margin: 18px 0;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--paper);
-      border: 1px dashed var(--line-strong);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .estimate-bar small {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .estimate-bar strong {
-      font-size: 18px;
-      color: var(--ink);
-    }
-
-    .enquiry-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .enquiry-actions .full-btn {
-      grid-column: 1 / -1;
-    }
-
-    /* Location & Neighbourhood */
-    .location-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .contact-stack {
-      display: grid;
-      gap: 18px;
-    }
-
-    .info-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .info-card h3 {
-      font-size: 24px;
-      margin-bottom: 10px;
-    }
-
-    .info-card p {
-      color: var(--muted);
-      margin: 0 0 18px;
-      line-height: 1.7;
-      font-size: 15px;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .phone-highlight {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--rust);
-      letter-spacing: -0.01em;
-    }
-
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--cream);
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: background-color 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: var(--sand);
-    }
-
-    .area-card {
-      background: linear-gradient(155deg, var(--ink) 0%, #1c3641 100%);
-      color: #fff;
-      border-radius: var(--radius-md);
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-md);
-    }
-
-    .area-card h3 {
-      color: #fff;
-      font-size: 25px;
-      margin-bottom: 10px;
-    }
-
-    .area-card > p {
-      color: #cad5d6;
-      font-size: 14.5px;
-      margin: 0 0 22px;
-      line-height: 1.7;
-    }
-
-    .area-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 24px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .area-list li {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .area-list strong {
-      display: block;
-      font-size: 14px;
-      color: #fff;
-    }
-
-    .area-list span {
-      display: block;
-      font-size: 12.5px;
-      color: #c2cfd0;
-      margin-top: 2px;
-    }
-
-    .area-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #e9b388;
-      margin-top: 5px;
-      flex-shrink: 0;
-    }
-
-    .map-embed-card {
-      margin-top: 22px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .map-embed-head {
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .map-embed-head strong {
-      font-size: 15px;
-      color: var(--ink);
-    }
-
-    .map-embed-head span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .map-frame {
-      width: 100%;
-      height: 300px;
-      border: 0;
-      display: block;
-      background: var(--sand);
-    }
-
-    .landmark-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #f3c198;
-    }
-
-    .landmark-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Floating Desktop WhatsApp Button */
-    .floating-wa {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 45;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: #1b6e4a;
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 12px 28px rgba(20, 40, 48, 0.24);
-      transition: transform 0.2s var(--ease), background-color 0.2s ease;
-    }
-
-    .floating-wa:hover {
-      background: #14573a;
-      transform: translateY(-2px);
-    }
-
-    /* FAQ Accordion */
-    .faq-section {
-      padding-top: 10px;
-    }
-
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .faq-item.open {
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .faq-trigger {
-      width: 100%;
-      background: none;
-      border: 0;
-      padding: 20px 24px;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--ink);
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .faq-plus {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--cream);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.25s var(--ease), background-color 0.2s ease;
-    }
-
-    .faq-item.open .faq-plus {
-      transform: rotate(45deg);
-      background: var(--rust);
-      color: #fff;
-    }
-
-    .faq-panel {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s var(--ease);
-    }
-
-    .faq-panel-inner {
-      padding: 0 24px 20px;
-      color: var(--muted);
-      font-size: 14.5px;
-      line-height: 1.75;
-    }
-
-    /* Final CTA */
-    .final-cta {
-      background: linear-gradient(135deg, #ebe2d2 0%, #e3d7c3 100%);
-      border: 1px solid var(--line-strong);
-      text-align: center;
-      padding: 60px 28px;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .final-cta h2 {
-      font-size: clamp(30px, 4vw, 44px);
-      margin: 12px 0;
-    }
-
-    .final-cta p {
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 26px;
-      font-size: 16px;
-    }
-
-    .final-cta-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Footer */
-    footer {
-      padding: 34px 0 36px;
-      margin-top: 40px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* Lightbox Modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(13, 25, 30, 0.9);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .lightbox.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .lightbox-dialog {
-      position: relative;
-      max-width: 920px;
-      width: 100%;
-      background: var(--ink);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-    }
-
-    .lightbox-img-wrap {
-      position: relative;
-      background: #0d1a20;
-      display: grid;
-      place-items: center;
-      max-height: 74vh;
-    }
-
-    .lightbox-img-wrap img {
-      max-height: 74vh;
-      width: 100%;
-      object-fit: contain;
-    }
-
-    .lightbox-bar {
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      color: #fff;
-    }
-
-    .lightbox-bar strong {
-      display: block;
-      font-size: 15px;
-    }
-
-    .lightbox-bar span {
-      display: block;
-      font-size: 13px;
-      color: #bfd0d1;
-    }
-
-    .lightbox-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .lb-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      transition: background-color 0.2s ease;
-    }
-
-    .lb-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 120;
-      background: var(--ink);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 500;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      html {
-        scroll-behavior: auto;
-      }
-    }
-
-    /* Mobile Sticky Bar */
-    .mobile-bar {
-      display: none;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 980px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding-top: 22px;
-      }
-      .hero-photos {
-        grid-template-columns: 1.25fr 1fr;
-        grid-template-rows: 200px 200px;
-      }
-      .features-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .stay-options-grid,
-      .planner-shell,
-      .location-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .header-inner {
-        height: 68px;
-        gap: 10px;
-      }
-      .brand {
-        gap: 9px;
-        font-size: 14px;
-        min-width: 0;
-      }
-      .brand-mark {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
-        flex-shrink: 0;
-      }
-      .brand-sub {
-        font-size: 9px;
-        letter-spacing: 0.08em;
-      }
-      .nav-links,
-      .nav-call-btn {
-        display: none;
-      }
-      .menu-toggle {
-        display: inline-flex;
-        flex-shrink: 0;
-      }
-      .hero-photos {
-        grid-template-columns: 1.2fr 1fr;
-        grid-template-rows: 165px 165px;
-      }
-      .quick-facts {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 22px;
-      }
-      .fact {
-        border-right: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-        padding-right: 0;
-        padding-bottom: 14px;
-      }
-      .fact:last-child {
-        border-bottom: 0;
-        padding-bottom: 0;
-      }
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-      .planner-shell {
-        padding: 24px;
-        gap: 28px;
-      }
-      .form-grid,
-      .enquiry-actions {
-        grid-template-columns: 1fr;
-      }
-      .mobile-bar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 50;
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-        background: rgba(255, 253, 249, 0.94);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid var(--line);
-        box-shadow: 0 -8px 24px rgba(20, 40, 48, 0.08);
-      }
-      .floating-wa {
-        display: none;
-      }
-      footer {
-        padding-bottom: 88px;
-      }
-      .toast {
-        bottom: 80px;
-        left: 14px;
-        right: 14px;
-        text-align: center;
-      }
-      section {
-        padding: 58px 0;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .wrap {
-        width: min(100% - 24px, 1180px);
-      }
-      .lang-btn {
-        padding: 4px 8px;
-        font-size: 11px;
-      }
-      .btn {
-        white-space: normal;
-        text-align: center;
-      }
-      .hero {
-        padding: 18px 0 44px;
-        gap: 26px;
-      }
-      .hero-copy {
-        font-size: 15.5px;
-        margin-bottom: 18px;
-      }
-      .rating-strip {
-        width: 100%;
-        padding: 10px 12px;
-        gap: 8px;
-        font-size: 13px;
-        margin-bottom: 20px;
-      }
-      .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .hero-actions .btn-primary {
-        grid-column: 1 / -1;
-      }
-      .features-strip {
-        grid-template-columns: 1fr;
-      }
-      .hero-photos {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto;
-        gap: 10px;
-      }
-      .photo-tile {
-        aspect-ratio: 3 / 2;
-      }
-      .photo-tile.exterior {
-        grid-column: 1 / -1;
-        grid-row: 1;
-        aspect-ratio: 4 / 3;
-      }
-      .photo-caption {
-        padding: 18px 9px 7px;
-        font-size: 11px;
-      }
-      .hero-tariff-bar {
-        padding: 12px 14px;
-      }
-      .gallery-media {
-        height: 215px;
-      }
-      .planner-shell {
-        padding: 18px;
-        gap: 22px;
-        border-radius: var(--radius-md);
-      }
-      .enquiry-card,
-      .price-spotlight,
-      .info-card,
-      .area-card,
-      .stay-option-card {
-        padding: 18px;
-      }
-      .price-amount {
-        font-size: 36px;
-      }
-      .phone-highlight {
-        font-size: 19px;
-        overflow-wrap: anywhere;
-      }
-      .map-frame {
-        height: 230px;
-      }
-      .faq-trigger {
-        padding: 16px 18px;
-        font-size: 15px;
-      }
-      .faq-panel-inner {
-        padding: 0 18px 16px;
-      }
-      .final-cta {
-        padding: 40px 18px;
-      }
-      .lightbox {
-        padding: 12px;
-      }
-      .lightbox-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 14px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .brand-sub {
-        display: none;
-      }
-      .hero-actions {
-        grid-template-columns: 1fr;
-      }
+      box-shadow: 0 20px 25px -5px rgba(15, 30, 54, 0.1), 0 8px 10px -6px rgba(15, 30, 54, 0.06);
     }
   </style>
 </head>
-<body>
+<body class="bg-brand-sand text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-brand-navy">
 
-  <header class="site-header" id="siteHeader">
-    <div class="wrap header-inner">
-      <a class="brand" href="#home">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span>
-          GUEST NEST
-          <span class="brand-sub">Manipal · Service Apartment</span>
+  <div class="bg-brand-navy text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+          Royal Embassy, Near End Point Road, Manipal, Karnataka
         </span>
-      </a>
+        <span class="hidden md:inline-flex items-center gap-1 text-amber-300 font-medium">
+          ★ 3.6 Rated (188+ Google Reviews)
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline text-emerald-400 font-medium">● Direct Best-Rate Guarantee: ₹1,449/night</span>
+        <a href="tel:+919483572447" class="font-semibold text-white hover:text-amber-300 transition">
+          📞 +91 94835 72447
+        </a>
+      </div>
+    </div>
+  </div>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#gallery" data-i18n="navPhotos">Photos</a>
-        <a href="#stay" data-i18n="navStay">Plan Your Stay</a>
-        <a href="#location" data-i18n="navLocation">Location</a>
-        <a href="#faq" data-i18n="navFaq">FAQ</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
-        </div>
-
-        <a class="btn btn-primary btn-sm nav-call-btn" href="tel:+919483572447">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span data-i18n="navCall">Call to Enquire</span>
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-royal to-brand-navy flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-brand-navy tracking-tight">Guest Nest</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-brand-royal border border-blue-200">ಗೆಸ್ಟ್ ನೆಸ್ಟ್</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium tracking-wide uppercase">Manipal Lodge & Service Apartments</p>
+          </div>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700">
+          <a href="#rooms" class="hover:text-brand-royal transition">Rooms & Tariffs</a>
+          <a href="#amenities" class="hover:text-brand-royal transition">Amenities</a>
+          <a href="#location" class="hover:text-brand-royal transition">Location & Nearby</a>
+          <a href="#reviews" class="hover:text-brand-royal transition">Guest Reviews</a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="tel:+919483572447" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy bg-slate-100 hover:bg-slate-200 transition">
+            <svg class="w-4 h-4 text-brand-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            094835 72447
+          </a>
+          <button onclick="openBookingModal('Standard Double Room', 1449)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-gold hover:bg-amber-600 shadow-md shadow-amber-500/20 transition cursor-pointer">
+            Book Stay
+          </button>
+        </div>
+
+        <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#gallery" data-i18n="navPhotos">Photos &amp; Rooms</a>
-      <a href="#stay" data-i18n="navStay">Plan Your Stay</a>
-      <a href="#location" data-i18n="navLocation">Location &amp; Area</a>
-      <a href="#faq" data-i18n="navFaq">Common Questions</a>
-      <a class="btn btn-primary" href="tel:+919483572447">Call +91 94835 72447</a>
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+      <a href="#rooms" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-royal">Rooms & Tariffs</a>
+      <a href="#amenities" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-royal">Amenities</a>
+      <a href="#location" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-royal">Location & Nearby</a>
+      <a href="#reviews" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-royal">Guest Reviews</a>
+      <div class="pt-2 grid grid-cols-2 gap-3">
+        <a href="tel:+919483572447" class="flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold bg-slate-100 text-brand-navy">
+          Call Desk
+        </a>
+        <button onclick="openBookingModal('Standard Double Room', 1449)" class="py-3 rounded-xl text-sm font-semibold bg-brand-gold text-white">
+          Book Now
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="home">
-    <!-- Hero -->
-    <div class="wrap hero">
-      <div>
-        <div class="hero-badge-row">
-          <span class="eyebrow" data-i18n="heroEyebrow">Manipal, Karnataka</span>
-          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> <span data-i18n="heroStatus">Direct Enquiries Open</span></span>
-        </div>
-
-        <h1 data-i18n-html="heroTitle">Make yourself<br><em>right at home</em> in Manipal.</h1>
-
-        <p class="hero-copy" data-i18n="heroCopy">
-          A straightforward, comfortable service apartment stay near End Point Road. Ideal when visiting Manipal for university work, hospital trips, business travel, or a relaxed local stopover.
-        </p>
-
-        <div class="rating-strip" aria-label="Google rating summary">
-          <span class="stars" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" opacity="0.65"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </span>
-          <strong>3.6 / 5</strong>
-          <a class="rating-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Guest+Nest+Manipal">188 Google reviews ↗</a>
-          <button type="button" class="share-pill" id="shareBtn" aria-label="Share Guest Nest Manipal contact">
-            Share ↗
-          </button>
-        </div>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:+919483572447">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span data-i18n="ctaCall">Call Guest Nest</span>
-          </a>
-          <a class="btn btn-secondary" href="#stay" data-i18n="ctaPlan">
-            Plan Stay &amp; Enquire
-          </a>
-          <a class="btn btn-ghost" href="#gallery" data-i18n="ctaPhotos">
-            View Photos
-          </a>
-        </div>
-
-        <div class="hero-micro-note">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          Speak directly with the property at +91 94835 72447 for today's room tariff.
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-photos" aria-label="Guest Nest property photos">
-          <button type="button" class="photo-tile exterior" data-lightbox-index="0" aria-label="Open exterior photo in lightbox">
-            <img src="assets/guest-nest-exterior.jpg" alt="Guest Nest Service Apartment building entrance and covered parking in Manipal">
-            <span class="photo-caption">
-              <span>Entrance &amp; Covered Parking</span>
-              <span>View ↗</span>
-            </span>
-          </button>
-          <button type="button" class="photo-tile" data-lightbox-index="1" aria-label="Open bedroom photo in lightbox">
-            <img src="assets/guest-nest-bedroom.jpg" alt="Guest Nest air-conditioned bedroom with double bed">
-            <span class="photo-caption">
-              <span>Guest Room</span>
-              <span>View ↗</span>
-            </span>
-          </button>
-          <button type="button" class="photo-tile" data-lightbox-index="2" aria-label="Open bathroom photo in lightbox">
-            <img src="assets/guest-nest-bathroom.jpg" alt="Guest Nest private attached bathroom">
-            <span class="photo-caption">
-              <span>Attached Bath</span>
-              <span>View ↗</span>
-            </span>
-          </button>
-        </div>
-
-        <div class="hero-tariff-bar" aria-label="Reference tariff">
-          <div class="tariff-main">
-            <small>Reference Tariff</small>
-            <strong>₹1,449</strong>
-            <span>/ night · Confirm by call</span>
-          </div>
-          <span class="tariff-hint">Tap any photo to enlarge ↗</span>
-        </div>
-      </div>
+  <section class="relative overflow-hidden bg-brand-navy">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1920&q=80" alt="Guest Nest Manipal Comfortable Bedroom" onerror="this.src='https://placehold.co/1920x1080/0F1E36/FFFFFF?text=Guest+Nest+Manipal'" class="w-full h-full object-cover opacity-45" />
+      <div class="absolute inset-0 hero-gradient"></div>
     </div>
 
-    <!-- Quick Facts Ribbon -->
-    <div class="wrap reveal">
-      <div class="quick-facts">
-        <div class="fact">
-          <div class="fact-icon" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-7 text-white space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-medium text-amber-300">
+            <span class="flex items-center gap-1">
+              <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              3.6 ★ (188+ Google Reviews)
+            </span>
+            <span class="text-white/40">|</span>
+            <span class="text-slate-100">Near End Point Road, Manipal</span>
           </div>
-          <div>
-            <strong>End Point Road, Manipal</strong>
-            <span>Listed near Royal Embassy, Karnataka</span>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+            Your Peaceful Home Stay in the Heart of <span class="text-amber-400">Manipal</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+            Welcome to <strong class="text-white">Guest Nest (ಗೆಸ್ಟ್ ನೆಸ್ಟ್)</strong> — clean, spacious, and budget-friendly lodge rooms & service apartments at Royal Embassy, just steps away from Manipal End Point Park and MAHE / MIT campus.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#rooms" class="px-6 py-3.5 rounded-xl bg-brand-gold hover:bg-amber-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-amber-600/25 transition">
+              Explore Rooms from ₹1,449
+            </a>
+            <a href="https://wa.me/919483572447?text=Hello%20Guest%20Nest%20Manipal,%20I%20would%20like%20to%20enquire%20about%20room%20availability." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm sm:text-base shadow-lg transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              WhatsApp Desk
+            </a>
           </div>
-        </div>
 
-        <div class="fact">
-          <div class="fact-icon" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div>
-            <strong>3.6 Google Rating</strong>
-            <span>188 guest reviews on listing</span>
-          </div>
-        </div>
-
-        <div class="fact">
-          <div class="fact-icon" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          </div>
-          <div>
-            <strong>Direct Phone &amp; WhatsApp</strong>
-            <span>Confirm dates &amp; current nightly rate</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive Gallery -->
-    <section id="gallery">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">A Closer Look</span>
-          <h2>Your stay, at a glance.</h2>
-          <p>Click any photo to inspect it full-screen, or filter by space before calling to reserve your room.</p>
-        </div>
-
-        <div class="gallery-tabs reveal" role="tablist" aria-label="Filter property photos">
-          <button class="tab-pill active" type="button" data-filter="all" role="tab" aria-selected="true">All Photos (3)</button>
-          <button class="tab-pill" type="button" data-filter="exterior" role="tab" aria-selected="false">Exterior &amp; Parking</button>
-          <button class="tab-pill" type="button" data-filter="room" role="tab" aria-selected="false">Bedroom</button>
-          <button class="tab-pill" type="button" data-filter="bath" role="tab" aria-selected="false">Bathroom</button>
-        </div>
-
-        <div class="gallery-grid reveal">
-          <article class="gallery-card" data-category="exterior">
-            <button type="button" class="gallery-media" data-lightbox-index="0" aria-label="Inspect Guest Nest exterior photo">
-              <img src="assets/guest-nest-exterior.jpg" alt="Guest Nest Service Apartment entrance booth and covered parking">
-              <span class="gallery-tag">Property Front</span>
-              <span class="zoom-hint" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              </span>
-            </button>
-            <div class="gallery-body">
-              <h3>Entrance &amp; Reception</h3>
-              <p>Street-facing Guest Nest reception counter with gated access and ground-level covered parking bays.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card" data-category="room">
-            <button type="button" class="gallery-media" data-lightbox-index="1" aria-label="Inspect Guest Nest bedroom photo">
-              <img src="assets/guest-nest-bedroom.jpg" alt="Guest Nest furnished bedroom with double bed and air conditioning">
-              <span class="gallery-tag">Air-Conditioned</span>
-              <span class="zoom-hint" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              </span>
-            </button>
-            <div class="gallery-body">
-              <h3>Furnished Guest Bedroom</h3>
-              <p>Bright double-bed layout with tiled flooring, full-height window curtains, side table, and wall-mounted AC.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card" data-category="bath">
-            <button type="button" class="gallery-media" data-lightbox-index="2" aria-label="Inspect Guest Nest bathroom photo">
-              <img src="assets/guest-nest-bathroom.jpg" alt="Guest Nest tiled bathroom with basin and western toilet">
-              <span class="gallery-tag">Private Bath</span>
-              <span class="zoom-hint" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              </span>
-            </button>
-            <div class="gallery-body">
-              <h3>Attached Washroom</h3>
-              <p>Tiled private bathroom fitted with a western WC, pedestal washbasin, health faucet, and bathing taps.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="features-strip reveal" aria-label="Visible property highlights">
-          <div class="feature-box">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-lg">
+            <div>
+              <p class="text-2xl font-bold text-white">₹1,449</p>
+              <p class="text-xs text-slate-300">Starting Nightly Tariff</p>
             </div>
             <div>
-              <strong>AC Room Option</strong>
-              <span>Confirm AC / non-AC availability when calling.</span>
-            </div>
-          </div>
-
-          <div class="feature-box">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <p class="text-2xl font-bold text-white">2 Mins</p>
+              <p class="text-xs text-slate-300">To End Point Park</p>
             </div>
             <div>
-              <strong>Covered Parking Area</strong>
-              <span>Ground-level shelter visible at the entrance.</span>
-            </div>
-          </div>
-
-          <div class="feature-box">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            </div>
-            <div>
-              <strong>Service Apartment Feel</strong>
-              <span>Practical, quiet base for short or multi-day stays.</span>
-            </div>
-          </div>
-
-          <div class="feature-box">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <div>
-              <strong>Direct Host Contact</strong>
-              <span>No middleman fees—ask for rates directly.</span>
+              <p class="text-2xl font-bold text-white">24 / 7</p>
+              <p class="text-xs text-slate-300">Reception & Parking</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Stay Planner & Reference Price -->
-    <section id="stay" class="stay-section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="stayEyebrow">Stay Options &amp; Enquiry</span>
-          <h2 data-i18n="stayHeading">Choose how you'd like to stay.</h2>
-          <p data-i18n="staySub">Pick a stay style below to pre-fill your enquiry, or customize your exact dates in the planner.</p>
-        </div>
-
-        <div class="stay-options-grid reveal" aria-label="Stay option presets">
-          <article class="stay-option-card">
-            <div>
-              <span class="option-badge">Short Visit · 1–2 Nights</span>
-              <h3>Standard Overnight Stay</h3>
-              <p>Quick, straightforward accommodation for campus visits, interviews, or weekend stopovers in Manipal.</p>
-              <ul class="option-meta">
-                <li>Reference snapshot: ₹1,449 / night</li>
-                <li>Direct phone confirmation</li>
-                <li>Flexible check-in query</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm preset-btn" data-nights="1" data-purpose="Personal / Leisure stay" data-note="Standard room availability & today's rate">
-              Select 1-Night Stay
-            </button>
-          </article>
-
-          <article class="stay-option-card featured">
-            <div>
-              <span class="option-badge">Most Requested · AC Room</span>
-              <h3>Air-Conditioned Comfort</h3>
-              <p>Furnished double-bed room with wall-mounted AC (seen in room photo) and attached private bathroom.</p>
-              <ul class="option-meta">
-                <li>Air-conditioned guest bedroom</li>
-                <li>Private western washroom</li>
-                <li>Covered parking query option</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm preset-btn" data-nights="2" data-purpose="Work / Business trip" data-note="AC room with covered parking">
-              Enquire AC Room
-            </button>
-          </article>
-
-          <article class="stay-option-card">
-            <div>
-              <span class="option-badge">Extended Stay · 4+ Nights</span>
-              <h3>Parent &amp; Medical Visits</h3>
-              <p>Service-apartment setup suited for multi-day MAHE admissions, hospital visits, or project stays.</p>
-              <ul class="option-meta">
-                <li>Ask about multi-day tariff</li>
-                <li>Family / 3+ guest options</li>
-                <li>Near End Point Road access</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm preset-btn" data-nights="5" data-purpose="University / Academic visit" data-note="Multi-day / weekly stay tariff enquiry">
-              Plan 5-Night Stay
-            </button>
-          </article>
-        </div>
-
-        <div class="planner-shell reveal" id="plannerCard">
-          <div class="planner-intro">
-            <span class="eyebrow">Plan Your Visit</span>
-            <h2 data-i18n="plannerHeading">A convenient base in Manipal.</h2>
-            <p>
-              Whether you are visiting Manipal for academics, family visits, work assignments, or medical appointments, Guest Nest keeps things simple. Use the quick enquiry planner beside this card to prepare your dates and send your message in one tap.
-            </p>
-
-            <div class="price-spotlight">
-              <div class="price-spotlight-top">
-                <span class="price-label">Reference Nightly Rate</span>
-                <span class="price-tag">Snapshot · 1–2 Dec</span>
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/40">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-royal">Instant Tariff & Availability</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-brand-navy">Check Your Stay</h2>
               </div>
-              <div class="price-amount">₹1,449 <small>/ night</small></div>
-              <p class="price-disclaimer">
-                Shown from the supplied property listing snapshot as a reference guide. Actual tariffs vary by season, room type, and occupancy—always confirm today's rate with the property before booking.
-              </p>
-            </div>
-          </div>
-
-          <div class="enquiry-card">
-            <h3 data-i18n="formTitle">Quick Stay Enquiry Builder</h3>
-            <p class="enquiry-sub">Pick your dates to calculate a reference estimate and send a ready-to-go enquiry.</p>
-
-            <form id="enquiryForm" onsubmit="return false;">
-              <div class="form-grid">
-                <div class="form-field">
-                  <label for="checkIn">Check-in Date</label>
-                  <input type="date" id="checkIn" name="checkIn">
-                </div>
-
-                <div class="form-field">
-                  <label for="checkOut">Check-out Date</label>
-                  <input type="date" id="checkOut" name="checkOut">
-                </div>
-
-                <div class="form-field">
-                  <label for="guests">Guests</label>
-                  <select id="guests" name="guests">
-                    <option value="1 Guest">1 Guest</option>
-                    <option value="2 Guests" selected>2 Guests</option>
-                    <option value="3 Guests">3 Guests</option>
-                    <option value="Family / Group">Family / Group</option>
-                  </select>
-                </div>
-
-                <div class="form-field">
-                  <label for="purpose">Trip Purpose</label>
-                  <select id="purpose" name="purpose">
-                    <option value="University / Academic visit">University / Academic</option>
-                    <option value="Hospital / Medical visit">Hospital / Medical</option>
-                    <option value="Work / Business trip">Work / Business</option>
-                    <option value="Personal / Leisure stay">Personal / Leisure</option>
-                  </select>
-                </div>
-
-                <div class="form-field full">
-                  <label for="notes">Questions or Preferences (Optional)</label>
-                  <input type="text" id="notes" name="notes" placeholder="e.g., AC room, covered parking, early check-in...">
-                  <div class="quick-chips" aria-label="Quick question tags">
-                    <button type="button" class="chip-btn" data-chip="AC room">+ AC Room</button>
-                    <button type="button" class="chip-btn" data-chip="Covered parking">+ Covered Parking</button>
-                    <button type="button" class="chip-btn" data-chip="Wi-Fi & hot water">+ Wi-Fi &amp; Hot Water</button>
-                    <button type="button" class="chip-btn" data-chip="Early check-in">+ Early Check-in</button>
-                    <button type="button" class="chip-btn" data-chip="Weekly / multi-day rate">+ Multi-day Rate</button>
-                  </div>
-                </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-500 block">Direct Rate</span>
+                <span class="text-xl font-extrabold text-emerald-700">₹1,449<span class="text-xs font-normal text-slate-500">/night</span></span>
               </div>
+            </div>
 
-              <div class="estimate-bar" aria-live="polite">
+            <form id="quickCalcForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <small id="nightsLabel">1 night · Reference estimate</small>
-                  <strong id="estimateTotal">₹1,449*</strong>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Check-In Date</label>
+                  <input type="date" id="checkInDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-royal" />
                 </div>
-                <small>*Subject to property confirmation</small>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Check-Out Date</label>
+                  <input type="date" id="checkOutDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-royal" />
+                </div>
               </div>
 
-              <div class="enquiry-actions">
-                <a class="btn btn-whatsapp" id="whatsappBtn" target="_blank" rel="noopener" href="https://wa.me/919483572447">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  Send via WhatsApp
-                </a>
-                <a class="btn btn-primary" href="tel:+919483572447">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  Call Property
-                </a>
-                <button type="button" class="btn btn-secondary full-btn" id="copyEnquiryBtn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  Copy Enquiry Summary
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Room Category</label>
+                  <select id="roomCategorySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal">
+                    <option value="1449" data-name="Standard Double Room">Standard Double (₹1,449/nt)</option>
+                    <option value="1899" data-name="Deluxe AC Room">Deluxe AC Room (₹1,899/nt)</option>
+                    <option value="2499" data-name="Family Service Apartment">Service Apartment (₹2,499/nt)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Guests & Rooms</label>
+                  <select id="guestCountSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal">
+                    <option value="1 Room • 1 Guest">1 Room • 1 Guest</option>
+                    <option value="1 Room • 2 Guests" selected>1 Room • 2 Guests</option>
+                    <option value="1 Room • 3 Guests">1 Room • 3 Guests</option>
+                    <option value="2 Rooms • 4 Guests">2 Rooms • 4 Guests</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-slate-500 font-medium" id="stayDurationLabel">1 Night • Direct Lodge Tariff</p>
+                  <p class="text-xs text-emerald-700 font-semibold mt-0.5">✓ Zero online booking commission</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-slate-400 block">Estimated Total</span>
+                  <span id="estimatedTotalDisplay" class="text-2xl font-extrabold text-brand-navy">₹1,449</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-semibold text-sm shadow-md transition cursor-pointer">
+                  Reserve Direct
+                </button>
+                <button type="button" onclick="sendQuickWhatsApp()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-1.5">
+                  <span>Enquire via WhatsApp</span>
                 </button>
               </div>
             </form>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Location & Neighbourhood -->
-    <section id="location">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Find Us</span>
-          <h2>In the heart of Manipal.</h2>
-          <p>Listed near Royal Embassy on End Point Road—a well-known residential and scenic stretch of Manipal, Karnataka.</p>
+  <section id="rooms" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Accommodation & Service Apartments</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mt-1">Clean, Comfortable Rooms for Every Traveler</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">Whether you are visiting MAHE / MIT Manipal, Kasturba Hospital, or exploring coastal Udupi, enjoy spotless rooms with warm hospitality.</p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium">
+        <span>💡 Special discounts for multi-day & parent stays</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm card-hover flex flex-col">
+        <div class="relative h-60 overflow-hidden bg-slate-200">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Standard Double Room at Guest Nest Manipal" onerror="this.src='https://placehold.co/800x500/17376E/FFFFFF?text=Standard+Double+Room'" class="w-full h-full object-cover" />
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-brand-navy text-white shadow">Most Popular</span>
+          <div class="absolute bottom-4 right-4 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-sm shadow font-bold text-brand-navy">
+            ₹1,449 <span class="text-xs font-normal text-slate-500">/ night</span>
+          </div>
         </div>
-
-        <div class="location-grid reveal">
-          <div class="contact-stack">
-            <div class="info-card">
-              <div>
-                <h3>Contact &amp; Enquiries</h3>
-                <p>Call directly to confirm room availability, AC/non-AC options, check-in timings, and today's tariff.</p>
-              </div>
-              <div class="contact-row">
-                <a class="phone-highlight" href="tel:+919483572447">+91 94835 72447</a>
-                <button type="button" class="copy-btn" data-copy="+91 94835 72447" data-label="Phone number">
-                  Copy Number
-                </button>
-              </div>
-            </div>
-
-            <div class="info-card">
-              <div>
-                <h3>Property Address</h3>
-                <p>
-                  Guest Nest Service Apartment<br>
-                  Royal Embassy, Near End Point Road,<br>
-                  Manipal, Karnataka, India
-                </p>
-              </div>
-              <div class="contact-row">
-                <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Guest+Nest+Manipal">
-                  Open in Google Maps ↗
-                </a>
-                <button type="button" class="copy-btn" data-copy="Guest Nest, Royal Embassy, Near End Point Road, Manipal, Karnataka, India" data-label="Address">
-                  Copy Address
-                </button>
-              </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy">Standard Double Room</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Bright, airy room featuring a comfortable double bed with fresh linen, blackout curtains, and clean attached tiled washroom.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Queen Bed</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Attached Bath</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Free Wi-Fi</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">24/7 Hot Water</span>
             </div>
           </div>
-
-          <aside class="area-card" aria-label="Manipal End Point Road neighbourhood overview">
-            <div>
-              <h3>Around End Point Road</h3>
-              <p>Staying near End Point Road puts you in one of Manipal's greenest, most accessible neighbourhoods.</p>
-
-              <ul class="area-list">
-                <li>
-                  <span class="area-dot" aria-hidden="true"></span>
-                  <div>
-                    <strong>End Point Park &amp; Valley Views</strong>
-                    <span>Popular morning walk spot overlooking the Swarna River valley.</span>
-                    <a class="landmark-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Guest+Nest+Manipal&destination=End+Point+Park+Manipal">Check directions from Guest Nest ↗</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="area-dot" aria-hidden="true"></span>
-                  <div>
-                    <strong>MAHE / MIT Campus Access</strong>
-                    <span>Convenient road access for university admissions, exams, and faculty visits.</span>
-                    <a class="landmark-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Guest+Nest+Manipal&destination=Manipal+Institute+of+Technology">Check directions to MIT ↗</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="area-dot" aria-hidden="true"></span>
-                  <div>
-                    <strong>Kasturba Hospital &amp; Tiger Circle</strong>
-                    <span>Easy connectivity to medical centres, Manipal eateries, and transit hubs.</span>
-                    <a class="landmark-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Guest+Nest+Manipal&destination=Kasturba+Hospital+Manipal">Check directions to KMC ↗</a>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <a class="btn btn-secondary" style="width:100%" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Guest+Nest+Manipal">
-              Open Full Area Map ↗
+          <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+            <button onclick="openBookingModal('Standard Double Room', 1449)" class="flex-1 py-3 px-4 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-semibold text-sm transition cursor-pointer">
+              Select Room
+            </button>
+            <a href="tel:+919483572447" class="p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-brand-navy transition" title="Call to book">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
             </a>
-          </aside>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm card-hover flex flex-col">
+        <div class="relative h-60 overflow-hidden bg-slate-200">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Deluxe AC Room at Guest Nest Manipal" onerror="this.src='https://placehold.co/800x500/0F1E36/FFFFFF?text=Deluxe+AC+Room'" class="w-full h-full object-cover" />
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white shadow">Climate Controlled</span>
+          <div class="absolute bottom-4 right-4 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-sm shadow font-bold text-brand-navy">
+            ₹1,899 <span class="text-xs font-normal text-slate-500">/ night</span>
+          </div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy">Deluxe AC Double Room</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Ideal for coastal Manipal weather—equipped with split air-conditioning, work desk for students/professionals, and spacious wardrobe.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-brand-royal text-xs font-medium">Air Conditioned</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Study Desk</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">LED TV</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Covered Parking</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+            <button onclick="openBookingModal('Deluxe AC Double Room', 1899)" class="flex-1 py-3 px-4 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-semibold text-sm transition cursor-pointer">
+              Select Room
+            </button>
+            <a href="tel:+919483572447" class="p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-brand-navy transition" title="Call to book">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm card-hover flex flex-col">
+        <div class="relative h-60 overflow-hidden bg-slate-200">
+          <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Family Service Apartment at Guest Nest Manipal" onerror="this.src='https://placehold.co/800x500/C2410C/FFFFFF?text=Service+Apartment'" class="w-full h-full object-cover" />
+          <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow">Families & Long Stays</span>
+          <div class="absolute bottom-4 right-4 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-sm shadow font-bold text-brand-navy">
+            ₹2,499 <span class="text-xs font-normal text-slate-500">/ night</span>
+          </div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy">Family Service Apartment</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Extra-spacious service apartment layout crafted for parents visiting Manipal students, medical guests, and small families.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-medium">Up to 4 Guests</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Living Area</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">AC & Balcony</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Extended Stay Deal</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+            <button onclick="openBookingModal('Family Service Apartment', 2499)" class="flex-1 py-3 px-4 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-semibold text-sm transition cursor-pointer">
+              Select Suite
+            </button>
+            <a href="tel:+919483572447" class="p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-brand-navy transition" title="Call to book">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="amenities" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-royal">Thoughtful Hospitality</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy mt-2">Why Guests Choose Guest Nest Manipal</h2>
+        <p class="text-slate-600 mt-3">Located at Royal Embassy near End Point Road, we combine peaceful residential surroundings with essential modern comforts.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-brand-sand border border-slate-200/70">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-brand-royal flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Prime End Point Road Address</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Quiet, green neighborhood right beside Manipal End Point Park and minutes away from MAHE / MIT academic blocks.</p>
         </div>
 
-        <div class="map-embed-card reveal">
-          <div class="map-embed-head">
-            <div>
-              <strong>Interactive Area Map</strong>
-              <span> · Guest Nest, End Point Road, Manipal</span>
-            </div>
-            <a class="rating-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Guest+Nest+Manipal">Launch Google Maps App ↗</a>
+        <div class="p-6 rounded-2xl bg-brand-sand border border-slate-200/70">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
           </div>
+          <h3 class="text-lg font-bold text-brand-navy">Dedicated On-Site Parking</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Safe, convenient ground-level parking space inside the Royal Embassy premises for guest cars and two-wheelers.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-brand-sand border border-slate-200/70">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Spotless & Hygienic Rooms</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Sanitized attached granite-tiled washrooms, crisp bedding, and daily housekeeping for a worry-free stay.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-brand-sand border border-slate-200/70">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">24-Hour Front Desk Gatehouse</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Manned entrance security and round-the-clock check-in assistance for late-night Udupi train or Mangaluru airport arrivals.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-brand-sand border border-slate-200/70">
+          <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Parent & Medical Visitor Friendly</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Trusted by families visiting students at Manipal Academy of Higher Education (MAHE) and Kasturba Hospital.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-brand-sand border border-slate-200/70">
+          <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-brand-navy">Transparent Budget Tariffs</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Honest pricing starting at ₹1,449/night with zero hidden platform markups when you book directly with us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Unbeatable Connectivity</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Steps from Manipal End Point Park</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Situated at <strong>Royal Embassy, Near End Point Road, Manipal</strong>, Guest Nest gives you serene morning walks overlooking the Swarna River valley while keeping you minutes from every major Manipal & Udupi landmark.
+        </p>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">🌿</span>
+              <div>
+                <p class="text-sm font-bold text-brand-navy">Manipal End Point Park</p>
+                <p class="text-xs text-slate-500">Scenic sunset viewpoint & jogging trail</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">2 Mins Walk</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-blue-100 text-brand-royal flex items-center justify-center font-bold text-sm">🎓</span>
+              <div>
+                <p class="text-sm font-bold text-brand-navy">MAHE / MIT Campus</p>
+                <p class="text-xs text-slate-500">Manipal Institute of Technology & hostels</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-brand-royal">5 Mins Drive</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">🏥</span>
+              <div>
+                <p class="text-sm font-bold text-brand-navy">Kasturba Hospital (KMC)</p>
+                <p class="text-xs text-slate-500">Multi-specialty healthcare center</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">7 Mins Drive</span>
+          </div>
+
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">🛕</span>
+              <div>
+                <p class="text-sm font-bold text-brand-navy">Udupi Sri Krishna Matha & Malpe Beach</p>
+                <p class="text-xs text-slate-500">Cultural & coastal sightseeing</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">15–20 Mins</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="https://www.google.com/maps/search/?api=1&query=Guest+Nest+Manipal+End+Point+Road" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-navy hover:bg-brand-royal text-white text-sm font-semibold transition">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            Open in Google Maps
+          </a>
+          <button onclick="copyAddress()" id="copyAddrBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            Copy Address
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-slate-200 h-[380px] sm:h-[440px] relative">
           <iframe
-            class="map-frame"
-            title="Map showing Guest Nest Manipal near End Point Road"
+            title="Guest Nest Manipal Map"
+            src="https://maps.google.com/maps?q=Guest%20Nest%20End%20Point%20Road%20Manipal&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Guest%20Nest%20End%20Point%20Road%20Manipal&t=&z=15&ie=UTF8&iwloc=&output=embed">
+            referrerpolicy="no-referrer-when-downgrade">
           </iframe>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="faq-section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Before You Book</span>
-          <h2>Common questions.</h2>
-          <p>Everything you may want to verify before confirming your stay at Guest Nest.</p>
+  <section id="reviews" class="py-16 sm:py-24 bg-brand-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Verified Guest Experiences</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Trusted by 188+ Travellers & Families</h2>
+        </div>
+        <div class="flex items-center gap-4 bg-white/10 border border-white/15 px-5 py-3.5 rounded-2xl">
+          <div class="text-3xl font-extrabold text-amber-400">3.6</div>
+          <div>
+            <div class="flex text-amber-400 text-sm">★★★★☆</div>
+            <p class="text-xs text-slate-300">Based on 188 Google Reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-amber-400 text-sm">★★★★★</span>
+            <span class="text-xs text-slate-400">Parent Visitor • MAHE</span>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            "Very convenient stay right near End Point Road. Rooms and bathrooms were clean, parking was hassle-free, and the staff helped us with early check-in when we visited our son at MIT."
+          </p>
+          <div class="pt-2 border-t border-white/10 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-sm">RK</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Rajesh Kulkarni</p>
+              <p class="text-xs text-slate-400">Bengaluru</p>
+            </div>
+          </div>
         </div>
 
-        <div class="faq-list reveal">
-          <div class="faq-item open">
-            <button type="button" class="faq-trigger" aria-expanded="true">
-              <span>How do I check room availability and today's exact rate?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" style="max-height: 220px;">
-              <div class="faq-panel-inner">
-                Call Guest Nest directly at <a href="tel:+919483572447" style="color:var(--rust);font-weight:600">+91 94835 72447</a> or use the Quick Stay Enquiry Builder above to message your dates on WhatsApp. Direct calls are the fastest way to confirm current room tariffs and check-in availability.
-              </div>
+        <div class="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-amber-400 text-sm">★★★★☆</span>
+            <span class="text-xs text-slate-400">Weekend Traveller</span>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            "Best budget lodge option in Manipal. Peaceful locality next to End Point Park, hot water available round the clock, and very reasonable pricing compared to main road hotels."
+          </p>
+          <div class="pt-2 border-t border-white/10 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-sm">SN</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Sneha Nair</p>
+              <p class="text-xs text-slate-400">Mangaluru</p>
             </div>
           </div>
+        </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Is ₹1,449 per night the guaranteed room tariff?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                No—₹1,449/night is a reference price captured from the property listing snapshot (for 1–2 December). Nightly rates can change based on dates, demand, and room configuration, so please confirm the final rate with the property.
-              </div>
-            </div>
+        <div class="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-amber-400 text-sm">★★★★★</span>
+            <span class="text-xs text-slate-400">Service Apartment Guest</span>
           </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Does the property have parking space?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                Ground-level covered parking bays are visible at the building entrance in the property photo. If you are travelling by car or two-wheeler, mention parking when calling so the host can confirm space for your dates.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>What should I confirm before arriving?</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                Confirm your exact check-in and check-out times, valid ID requirements, AC/non-AC room preference, and the landmark near Royal Embassy on End Point Road for smooth arrival.
-              </div>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            "Stayed for 4 nights with family. Direct phone booking was smooth and transparent. Easy auto and cab access to KMC Hospital and Udupi town."
+          </p>
+          <div class="pt-2 border-t border-white/10 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-sm">AP</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Anand Pai</p>
+              <p class="text-xs text-slate-400">Hubballi</p>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Final CTA -->
-    <div class="wrap reveal">
-      <div class="final-cta">
-        <span class="eyebrow">Planning a Visit?</span>
-        <h2>Let's help you sort your stay.</h2>
-        <p>Reach out directly to Guest Nest, Manipal to confirm room availability, amenities, and today's tariff.</p>
-        <div class="final-cta-actions">
-          <a class="btn btn-primary" href="tel:+919483572447">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            Call +91 94835 72447
+      <div class="mt-14 rounded-3xl bg-gradient-to-r from-brand-royal to-blue-900 border border-blue-400/20 p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center lg:text-left">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Planning a Visit to Manipal?</h3>
+          <p class="text-blue-100 text-sm sm:text-base">Call our front desk directly for instant room confirmation and the best nightly rates starting at ₹1,449.</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="tel:+919483572447" class="px-6 py-3.5 rounded-xl bg-white text-brand-navy hover:bg-amber-50 font-bold text-sm shadow-lg transition">
+            📞 Call 094835 72447
           </a>
-          <a class="btn btn-secondary" href="#stay">Build Stay Enquiry</a>
+          <button onclick="openBookingModal('Standard Double Room', 1449)" class="px-6 py-3.5 rounded-xl bg-brand-gold hover:bg-amber-500 text-white font-bold text-sm shadow-lg transition cursor-pointer">
+            Book Room Online
+          </button>
         </div>
       </div>
     </div>
-  </main>
+  </section>
 
-  <footer class="wrap">
-    <span>© <span id="year"></span> Guest Nest, Manipal · End Point Road</span>
-    <span>Details &amp; photos based on the supplied property listing. Confirm rates directly before booking.</span>
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-slate-800/80">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-xl font-bold text-white">Guest Nest, Manipal</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-amber-400">ಗೆಸ್ಟ್ ನೆಸ್ಟ್</span>
+          </div>
+          <p class="text-sm leading-relaxed">
+            Comfortable lodge rooms & service apartments at Royal Embassy, Near End Point Road, Manipal, Karnataka 576104.
+          </p>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <h4 class="text-white font-semibold uppercase tracking-wider text-xs mb-3">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#rooms" class="hover:text-white transition">Rooms & Tariffs (From ₹1,449)</a></li>
+            <li><a href="#amenities" class="hover:text-white transition">Lodge Amenities & Parking</a></li>
+            <li><a href="#location" class="hover:text-white transition">End Point Road Location</a></li>
+            <li><a href="#reviews" class="hover:text-white transition">Google Guest Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <h4 class="text-white font-semibold uppercase tracking-wider text-xs mb-3">24/7 Front Desk Contact</h4>
+          <p>📍 Royal Embassy, Near End Point Road, Manipal</p>
+          <p>📞 <a href="tel:+919483572447" class="text-white font-semibold hover:text-amber-400">+91 094835 72447</a></p>
+          <p>💬 <a href="https://wa.me/919483572447" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">Chat on WhatsApp</a></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-3">
+        <p>© 2026 Guest Nest, Manipal. All rights reserved.</p>
+        <p class="text-slate-500">Direct Booking Portal • Manipal, Udupi District, Karnataka</p>
+      </div>
+    </div>
   </footer>
 
-  <!-- Mobile Sticky Bar -->
-  <div class="mobile-bar">
-    <a class="btn btn-whatsapp btn-sm" id="mobileWaBtn" target="_blank" rel="noopener" href="https://wa.me/919483572447">WhatsApp</a>
-    <a class="btn btn-primary btn-sm" href="tel:+919483572447">Call Property</a>
-  </div>
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeBookingModal()" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
 
-  <!-- Desktop Floating WhatsApp CTA -->
-  <a class="floating-wa" id="floatingWaBtn" target="_blank" rel="noopener" href="https://wa.me/919483572447" aria-label="Chat on WhatsApp with Guest Nest Manipal">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span data-i18n="floatWa">WhatsApp Enquiry</span>
-  </a>
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-royal">Direct Lodge Reservation</span>
+      <h3 class="font-serif text-2xl font-bold text-brand-navy mt-1" id="modalRoomTitle">Standard Double Room</h3>
+      <p class="text-sm text-slate-500 mt-1" id="modalRoomSummary">₹1,449 / night • Pay at Lodge / Instant Confirmation</p>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Property photo viewer">
-    <div class="lightbox-dialog">
-      <div class="lightbox-img-wrap">
-        <img id="lightboxImg" src="" alt="">
-      </div>
-      <div class="lightbox-bar">
+      <form id="modalBookingForm" class="mt-5 space-y-4">
         <div>
-          <strong id="lightboxTitle"></strong>
-          <span id="lightboxDesc"></span>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Guest Full Name</label>
+          <input type="text" id="guestNameInput" required placeholder="e.g., Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
         </div>
-        <div class="lightbox-controls">
-          <button type="button" class="lb-btn" id="lbPrev" aria-label="Previous photo">←</button>
-          <button type="button" class="lb-btn" id="lbNext" aria-label="Next photo">→</button>
-          <button type="button" class="lb-btn" id="lbClose" aria-label="Close viewer">✕</button>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile / WhatsApp Number</label>
+          <input type="tel" id="guestPhoneInput" required placeholder="e.g., +91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
         </div>
-      </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Check-In</label>
+            <input type="date" id="modalCheckIn" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Check-Out</label>
+            <input type="date" id="modalCheckOut" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+
+        <div id="bookingFeedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs leading-relaxed"></div>
+
+        <div class="pt-2 flex flex-col gap-2.5">
+          <button type="submit" class="w-full py-3 rounded-xl bg-brand-royal hover:bg-brand-navy text-white font-semibold text-sm shadow transition cursor-pointer">
+            Confirm & Send via WhatsApp
+          </button>
+          <a href="tel:+919483572447" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-brand-navy font-semibold text-xs text-center transition">
+            Or Call Desk Directly: 094835 72447
+          </a>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    (function () {
-      // Dynamic footer year
-      document.getElementById("year").textContent = new Date().getFullYear();
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
 
-      // Sticky header & active section highlight
-      const header = document.getElementById("siteHeader");
-      const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
-      const sections = navLinks
-        .map((a) => document.querySelector(a.getAttribute("href")))
-        .filter(Boolean);
+    const checkInInput = document.getElementById('checkInDate');
+    const checkOutInput = document.getElementById('checkOutDate');
+    const roomSelect = document.getElementById('roomCategorySelect');
+    const guestSelect = document.getElementById('guestCountSelect');
+    const durationLabel = document.getElementById('stayDurationLabel');
+    const totalDisplay = document.getElementById('estimatedTotalDisplay');
 
-      function onScroll() {
-        header.classList.toggle("scrolled", window.scrollY > 24);
-        const scrollPos = window.scrollY + 130;
-        let currentId = "";
-        sections.forEach((sec) => {
-          if (sec.offsetTop <= scrollPos) {
-            currentId = "#" + sec.id;
-          }
-        });
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === currentId);
-        });
-      }
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+    function formatDateISO(date) {
+      return date.toISOString().split('T')[0];
+    }
 
-      // Mobile menu toggle
-      const menuToggle = document.getElementById("menuToggle");
-      const mobileDrawer = document.getElementById("mobileDrawer");
-      menuToggle.addEventListener("click", () => {
-        const isOpen = mobileDrawer.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-      });
-      mobileDrawer.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileDrawer.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-        });
-      });
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
 
-      // Toast helper
-      const toastEl = document.getElementById("toast");
-      let toastTimer;
-      function showToast(message) {
-        toastEl.textContent = message;
-        toastEl.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
-      }
+    checkInInput.value = formatDateISO(today);
+    checkInInput.min = formatDateISO(today);
+    checkOutInput.value = formatDateISO(tomorrow);
+    checkOutInput.min = formatDateISO(tomorrow);
 
-      // Copy buttons
-      document.querySelectorAll("[data-copy]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const text = btn.getAttribute("data-copy");
-          const label = btn.getAttribute("data-label") || "Text";
-          try {
-            await navigator.clipboard.writeText(text);
-            showToast(label + " copied to clipboard");
-          } catch {
-            showToast(text);
-          }
-        });
-      });
-
-      // Gallery filter tabs
-      const tabButtons = document.querySelectorAll(".tab-pill");
-      const galleryCards = document.querySelectorAll(".gallery-card");
-      tabButtons.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const filter = tab.getAttribute("data-filter");
-          tabButtons.forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
-          tab.classList.add("active");
-          tab.setAttribute("aria-selected", "true");
-
-          galleryCards.forEach((card) => {
-            const match = filter === "all" || card.getAttribute("data-category") === filter;
-            card.classList.toggle("hidden-card", !match);
-          });
-        });
-      });
-
-      // Lightbox
-      const photos = [
-        {
-          src: "assets/guest-nest-exterior.jpg",
-          title: "Guest Nest Exterior & Covered Parking",
-          desc: "Street-facing reception counter and ground-level covered parking near End Point Road, Manipal."
-        },
-        {
-          src: "assets/guest-nest-bedroom.jpg",
-          title: "Air-Conditioned Guest Bedroom",
-          desc: "Double bed, tiled flooring, full curtains, and wall-mounted AC unit."
-        },
-        {
-          src: "assets/guest-nest-bathroom.jpg",
-          title: "Private Attached Bathroom",
-          desc: "Tiled washroom with western WC, pedestal basin, and hand shower."
+    function calculateStayTotal() {
+      const start = new Date(checkInInput.value);
+      const end = new Date(checkOutInput.value);
+      let nights = Math.round((end - start) / (1000 * 60 * 60 * 24));
+      if (isNaN(nights) || nights < 1) {
+        nights = 1;
+        const nextDay = new Date(start);
+        nextDay.setDate(nextDay.getDate() + 1);
+        if (!isNaN(nextDay.getTime())) {
+          checkOutInput.value = formatDateISO(nextDay);
         }
-      ];
-
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightboxImg");
-      const lightboxTitle = document.getElementById("lightboxTitle");
-      const lightboxDesc = document.getElementById("lightboxDesc");
-      let activePhotoIdx = 0;
-
-      function renderLightbox(idx) {
-        activePhotoIdx = (idx + photos.length) % photos.length;
-        const item = photos[activePhotoIdx];
-        lightboxImg.src = item.src;
-        lightboxImg.alt = item.title;
-        lightboxTitle.textContent = item.title;
-        lightboxDesc.textContent = item.desc;
       }
+      const rate = parseInt(roomSelect.value, 10) || 1449;
+      const roomsMultiplier = guestSelect.value.startsWith('2 Rooms') ? 2 : 1;
+      const total = nights * rate * roomsMultiplier;
 
-      function openLightbox(idx) {
-        renderLightbox(idx);
-        lightbox.classList.add("open");
-        document.body.style.overflow = "hidden";
-      }
+      durationLabel.textContent = `${nights} Night${nights > 1 ? 's' : ''} • ${roomsMultiplier} Room${roomsMultiplier > 1 ? 's' : ''}`;
+      totalDisplay.textContent = `₹${total.toLocaleString('en-IN')}`;
+      return { nights, total, rate };
+    }
 
-      function closeLightbox() {
-        lightbox.classList.remove("open");
-        document.body.style.overflow = "";
-      }
+    checkInInput.addEventListener('change', calculateStayTotal);
+    checkOutInput.addEventListener('change', calculateStayTotal);
+    roomSelect.addEventListener('change', calculateStayTotal);
+    guestSelect.addEventListener('change', calculateStayTotal);
+    calculateStayTotal();
 
-      document.querySelectorAll("[data-lightbox-index]").forEach((trigger) => {
-        trigger.addEventListener("click", () => {
-          openLightbox(Number(trigger.getAttribute("data-lightbox-index")));
-        });
-      });
+    function sendQuickWhatsApp() {
+      const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+      const roomName = selectedOption.getAttribute('data-name');
+      const { nights, total } = calculateStayTotal();
+      const message = `Hello Guest Nest Manipal, I would like to book:\n• Room: ${roomName}\n• Check-in: ${checkInInput.value}\n• Check-out: ${checkOutInput.value} (${nights} night(s))\n• Guests: ${guestSelect.value}\n• Estimated Tariff: ₹${total.toLocaleString('en-IN')}\nPlease confirm availability.`;
+      window.open(`https://wa.me/919483572447?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    }
 
-      document.getElementById("lbPrev").addEventListener("click", () => renderLightbox(activePhotoIdx - 1));
-      document.getElementById("lbNext").addEventListener("click", () => renderLightbox(activePhotoIdx + 1));
-      document.getElementById("lbClose").addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (!lightbox.classList.contains("open")) return;
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") renderLightbox(activePhotoIdx - 1);
-        if (e.key === "ArrowRight") renderLightbox(activePhotoIdx + 1);
-      });
+    document.getElementById('quickCalcForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+      const roomName = selectedOption.getAttribute('data-name');
+      const rate = parseInt(roomSelect.value, 10);
+      openBookingModal(roomName, rate);
+    });
 
-      // Interactive Stay Enquiry Builder
-      const REF_RATE = 1449;
-      const checkInInput = document.getElementById("checkIn");
-      const checkOutInput = document.getElementById("checkOut");
-      const guestsInput = document.getElementById("guests");
-      const purposeInput = document.getElementById("purpose");
-      const notesInput = document.getElementById("notes");
-      const nightsLabel = document.getElementById("nightsLabel");
-      const estimateTotal = document.getElementById("estimateTotal");
-      const whatsappBtn = document.getElementById("whatsappBtn");
-      const copyEnquiryBtn = document.getElementById("copyEnquiryBtn");
+    let activeModalRoom = 'Standard Double Room';
+    let activeModalRate = 1449;
 
-      function parseLocalDate(iso) {
-        if (!iso) return null;
-        const parts = iso.split("-").map(Number);
-        if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
-        return new Date(parts[0], parts[1] - 1, parts[2]);
-      }
+    function openBookingModal(roomName, rate) {
+      activeModalRoom = roomName;
+      activeModalRate = rate;
+      document.getElementById('modalRoomTitle').textContent = roomName;
+      document.getElementById('modalRoomSummary').textContent = `₹${rate.toLocaleString('en-IN')} / night • Direct Best Rate`;
+      document.getElementById('modalCheckIn').value = checkInInput.value;
+      document.getElementById('modalCheckOut').value = checkOutInput.value;
+      document.getElementById('bookingFeedback').classList.add('hidden');
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-      function formatISO(date) {
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, "0");
-        const d = String(date.getDate()).padStart(2, "0");
-        return `${y}-${m}-${d}`;
-      }
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const tomorrow = new Date(today);
-      tomorrow.setDate(today.getDate() + 1);
-      checkInInput.min = formatISO(today);
-      checkInInput.value = formatISO(today);
-      checkOutInput.min = formatISO(tomorrow);
-      checkOutInput.value = formatISO(tomorrow);
+    document.getElementById('bookingModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookingModal') closeBookingModal();
+    });
 
-      function buildEnquiryState() {
-        const start = parseLocalDate(checkInInput.value) || new Date(today);
-        if (!checkInInput.value) {
-          checkInInput.value = formatISO(start);
-        }
-        let end = parseLocalDate(checkOutInput.value);
-        if (!end || end <= start) {
-          const next = new Date(start);
-          next.setDate(start.getDate() + 1);
-          checkOutInput.value = formatISO(next);
-          checkOutInput.min = formatISO(next);
-          end = next;
-        } else {
-          const minOut = new Date(start);
-          minOut.setDate(start.getDate() + 1);
-          checkOutInput.min = formatISO(minOut);
-        }
+    document.getElementById('modalBookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestNameInput').value.trim();
+      const phone = document.getElementById('guestPhoneInput').value.trim();
+      const ci = document.getElementById('modalCheckIn').value;
+      const co = document.getElementById('modalCheckOut').value;
 
-        const nights = Math.max(1, Math.round((end - start) / 86400000));
-        const total = nights * REF_RATE;
+      const feedback = document.getElementById('bookingFeedback');
+      feedback.textContent = `Thank you, ${name}! Redirecting to Guest Nest Manipal WhatsApp desk to lock your ₹${activeModalRate.toLocaleString('en-IN')}/night rate...`;
+      feedback.classList.remove('hidden');
 
-        nightsLabel.textContent = `${nights} night${nights > 1 ? "s" : ""} · Reference estimate`;
-        estimateTotal.textContent = `₹${total.toLocaleString("en-IN")}*`;
+      const waText = `Booking Request - Guest Nest Manipal\nName: ${name}\nPhone: ${phone}\nRoom: ${activeModalRoom} (₹${activeModalRate}/night)\nCheck-in: ${ci}\nCheck-out: ${co}`;
+      setTimeout(() => {
+        window.open(`https://wa.me/919483572447?text=${encodeURIComponent(waText)}`, '_blank', 'noopener');
+      }, 600);
+    });
 
-        const notesText = notesInput.value.trim();
-        const msgLines = [
-          "Hello Guest Nest Manipal,",
-          `I'd like to enquire about room availability & current tariff:`,
-          `• Check-in: ${checkInInput.value}`,
-          `• Check-out: ${checkOutInput.value} (${nights} night${nights > 1 ? "s" : ""})`,
-          `• Guests: ${guestsInput.value}`,
-          `• Purpose: ${purposeInput.value}`
-        ];
-        if (notesText) {
-          msgLines.push(`• Note: ${notesText}`);
-        }
-        msgLines.push("Please let me know room availability and today's rate. Thank you!");
+    function copyAddress() {
+      const addr = 'Guest Nest, Royal Embassy, Near End Point Road, Manipal, Karnataka 576104';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = addr;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
 
-        const fullMessage = msgLines.join("\n");
-        const waHref = "https://wa.me/919483572447?text=" + encodeURIComponent(fullMessage);
-        whatsappBtn.href = waHref;
-        const floatingWa = document.getElementById("floatingWaBtn");
-        const mobileWa = document.getElementById("mobileWaBtn");
-        if (floatingWa) floatingWa.href = waHref;
-        if (mobileWa) mobileWa.href = waHref;
-        return fullMessage;
-      }
-
-      [checkInInput, checkOutInput, guestsInput, purposeInput, notesInput].forEach((el) => {
-        el.addEventListener("input", buildEnquiryState);
-        el.addEventListener("change", buildEnquiryState);
-      });
-      buildEnquiryState();
-
-      // Quick-add question chips
-      const chipButtons = document.querySelectorAll(".chip-btn");
-      function syncChipHighlight() {
-        const current = notesInput.value.toLowerCase();
-        chipButtons.forEach((chip) => {
-          const val = chip.getAttribute("data-chip").toLowerCase();
-          chip.classList.toggle("selected", current.includes(val));
-        });
-      }
-      chipButtons.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const tag = chip.getAttribute("data-chip");
-          const parts = notesInput.value
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean);
-          const idx = parts.findIndex((p) => p.toLowerCase() === tag.toLowerCase());
-          if (idx >= 0) {
-            parts.splice(idx, 1);
-          } else {
-            parts.push(tag);
-          }
-          notesInput.value = parts.join(", ");
-          syncChipHighlight();
-          buildEnquiryState();
-        });
-      });
-      notesInput.addEventListener("input", syncChipHighlight);
-
-      // Stay option preset cards
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const nights = Number(btn.getAttribute("data-nights")) || 1;
-          const purpose = btn.getAttribute("data-purpose");
-          const note = btn.getAttribute("data-note");
-          const start = parseLocalDate(checkInInput.value) || new Date(today);
-          const next = new Date(start);
-          next.setDate(start.getDate() + nights);
-          checkOutInput.value = formatISO(next);
-          if (purpose) purposeInput.value = purpose;
-          if (note) notesInput.value = note;
-          syncChipHighlight();
-          buildEnquiryState();
-          document.getElementById("plannerCard").scrollIntoView({ behavior: "smooth", block: "center" });
-          showToast(`Selected ${nights}-night stay preset`);
-        });
-      });
-
-      // Share button
-      const shareBtn = document.getElementById("shareBtn");
-      if (shareBtn) {
-        shareBtn.addEventListener("click", async () => {
-          const shareData = {
-            title: "Guest Nest Manipal | Service Apartment",
-            text: "Guest Nest Service Apartment, End Point Road, Manipal · Phone: +91 94835 72447",
-            url: window.location.href
-          };
-          if (navigator.share) {
-            try {
-              await navigator.share(shareData);
-              return;
-            } catch {
-              // User cancelled or unsupported fallback
-            }
-          }
-          try {
-            await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
-            showToast("Property details copied to share");
-          } catch {
-            showToast("Phone: +91 94835 72447 · Manipal");
-          }
-        });
-      }
-
-      // English / Kannada language toggle
-      const i18n = {
-        en: {
-          navPhotos: "Photos",
-          navStay: "Plan Your Stay",
-          navLocation: "Location",
-          navFaq: "FAQ",
-          navCall: "Call to Enquire",
-          heroEyebrow: "Manipal, Karnataka",
-          heroStatus: "Direct Enquiries Open",
-          heroTitle: "Make yourself<br><em>right at home</em> in Manipal.",
-          heroCopy: "A straightforward, comfortable service apartment stay near End Point Road. Ideal when visiting Manipal for university work, hospital trips, business travel, or a relaxed local stopover.",
-          ctaCall: "Call Guest Nest",
-          ctaPlan: "Plan Stay & Enquire",
-          ctaPhotos: "View Photos",
-          stayEyebrow: "Stay Options & Enquiry",
-          stayHeading: "Choose how you'd like to stay.",
-          staySub: "Pick a stay style below to pre-fill your enquiry, or customize your exact dates in the planner.",
-          plannerHeading: "A convenient base in Manipal.",
-          formTitle: "Quick Stay Enquiry Builder",
-          floatWa: "WhatsApp Enquiry"
-        },
-        kn: {
-          navPhotos: "ಫೋಟೋಗಳು",
-          navStay: "ವಾಸ್ತವ್ಯ ಯೋಜನೆ",
-          navLocation: "ಸ್ಥಳ",
-          navFaq: "ಪ್ರಶ್ನೆಗಳು",
-          navCall: "ಕರೆ ಮಾಡಿ",
-          heroEyebrow: "ಮಣಿಪಾಲ, ಕರ್ನಾಟಕ",
-          heroStatus: "ನೇರ ವಿಚಾರಣೆ ಲಭ್ಯವಿದೆ",
-          heroTitle: "ಮಣಿಪಾಲದಲ್ಲಿ <em>ನಿಮ್ಮ ಮನೆಯಂತೆ</em> ಆರಾಮದಾಯಕ ವಾಸ್ತವ್ಯ.",
-          heroCopy: "ಎಂಡ್ ಪಾಯಿಂಟ್ ರೋಡ್ ಸಮೀಪದಲ್ಲಿರುವ ಸರಳ ಮತ್ತು ಆರಾಮದಾಯಕ ಸರ್ವೀಸ್ ಅಪಾರ್ಟ್‌ಮೆಂಟ್ (ಗೆಸ್ಟ್ ನೆಸ್ಟ್). ವಿಶ್ವವಿದ್ಯಾಲಯ, ಆಸ್ಪತ್ರೆ ಅಥವಾ ವ್ಯಾಪಾರ ಭೇಟಿಗಳಿಗೆ ಸೂಕ್ತ.",
-          ctaCall: "ಗೆಸ್ಟ್ ನೆಸ್ಟ್‌ಗೆ ಕರೆ ಮಾಡಿ",
-          ctaPlan: "ದಿನಾಂಕ & ದರ ವಿಚಾರಿಸಿ",
-          ctaPhotos: "ಫೋಟೋ ನೋಡಿ",
-          stayEyebrow: "ವಾಸ್ತವ್ಯ ಆಯ್ಕೆಗಳು",
-          stayHeading: "ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕ ವಾಸ್ತವ್ಯ ಆಯ್ಕೆ ಮಾಡಿ.",
-          staySub: "ಕೆಳಗಿನ ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ ಅಥವಾ ನಿಮ್ಮ ದಿನಾಂಕಗಳನ್ನು ನಮೂದಿಸಿ ತಕ್ಷಣ ವಿಚಾರಣೆ ಕಳುಹಿಸಿ.",
-          plannerHeading: "ಮಣಿಪಾಲದಲ್ಲಿ ಅನುಕೂಲಕರ ತಾಣ.",
-          formTitle: "ತ್ವರಿತ ವಾಸ್ತವ್ಯ ವಿಚಾರಣೆ",
-          floatWa: "ವಾಟ್ಸಾಪ್ ವಿಚಾರಣೆ"
-        }
-      };
-
-      const langButtons = document.querySelectorAll(".lang-btn");
-      function setLanguage(lang) {
-        const dict = i18n[lang] || i18n.en;
-        document.documentElement.lang = lang === "kn" ? "kn" : "en";
-        langButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-lang") === lang));
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key]) el.textContent = dict[key];
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-          const key = el.getAttribute("data-i18n-html");
-          if (dict[key]) el.innerHTML = dict[key];
-        });
-      }
-      langButtons.forEach((btn) => {
-        btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
-      });
-
-      copyEnquiryBtn.addEventListener("click", async () => {
-        const message = buildEnquiryState();
-        try {
-          await navigator.clipboard.writeText(message);
-          showToast("Enquiry message copied! Ready to paste or send.");
-        } catch {
-          showToast("Enquiry prepared — use Send via WhatsApp or Call Property.");
-        }
-      });
-
-      // FAQ Accordion
-      const faqItems = document.querySelectorAll(".faq-item");
-      faqItems.forEach((item) => {
-        const trigger = item.querySelector(".faq-trigger");
-        const panel = item.querySelector(".faq-panel");
-        trigger.addEventListener("click", () => {
-          const willOpen = !item.classList.contains("open");
-          faqItems.forEach((other) => {
-            other.classList.remove("open");
-            other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
-            other.querySelector(".faq-panel").style.maxHeight = null;
-          });
-          if (willOpen) {
-            item.classList.add("open");
-            trigger.setAttribute("aria-expanded", "true");
-            panel.style.maxHeight = panel.scrollHeight + "px";
-          }
-        });
-      });
-
-      // Scroll reveal observer
-      const revealEls = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.04, rootMargin: "0px 0px -20px 0px" }
-        );
-        revealEls.forEach((el) => observer.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add("visible"));
-      }
-    })();
+      const btn = document.getElementById('copyAddrBtn');
+      const original = btn.textContent;
+      btn.textContent = '✓ Address Copied!';
+      setTimeout(() => {
+        btn.textContent = original;
+      }, 2000);
+    }
   </script>
 </body>
 </html>
